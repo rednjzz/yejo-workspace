@@ -64,3 +64,9 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "inertia_rails", "~> 3.18"
+
+gem "vite_rails", "~> 3.0"
+
+gem "js-routes", "~> 2.3"
