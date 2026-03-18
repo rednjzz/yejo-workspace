@@ -9,7 +9,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
   test "create with valid params" do
     assert_difference("User.count", 1) do
       post registration_path, params: {
-        user: {
+        registration: {
           email_address: "new@example.com",
           password: "password123",
           password_confirmation: "password123"
@@ -24,7 +24,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
   test "create with invalid params - mismatched passwords" do
     assert_no_difference("User.count") do
       post registration_path, params: {
-        user: {
+        registration: {
           email_address: "new@example.com",
           password: "password123",
           password_confirmation: "different"
@@ -40,7 +40,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
 
     assert_no_difference("User.count") do
       post registration_path, params: {
-        user: {
+        registration: {
           email_address: existing_user.email_address,
           password: "password123",
           password_confirmation: "password123"
