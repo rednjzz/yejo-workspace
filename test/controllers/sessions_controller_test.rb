@@ -19,6 +19,7 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     post session_path, params: { email_address: @user.email_address, password: "wrong" }
 
     assert_redirected_to new_session_path
+    assert_equal "이메일 또는 비밀번호를 확인해주세요.", flash[:alert]
     assert_nil cookies[:session_id]
   end
 
